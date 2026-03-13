@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Top 5 LLMs in 2026: ChatGPT, Claude, Gemini, Perplexity & Grok</title>
+<meta name="description" content="A comprehensive breakdown of the top 5 AI models in 2026. What each is best at, what is new, pricing, and capability comparisons across ChatGPT, Claude, Gemini, Perplexity, and Grok.">
+<meta property="og:title" content="The Top 5 LLMs in 2026: ChatGPT, Claude, Gemini, Perplexity & Grok">
+<meta property="og:description" content="The definitive guide to choosing and using the five most powerful AI platforms in 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0e0e0e;
+  --ink-mid: #2d2d2d;
+  --ink-light: #666;
+  --ink-faint: #999;
+  --paper: #faf8f4;
+  --paper-warm: #f5f0e8;
+  --paper-rule: #e8e2d8;
+  --accent: #c8401a;
+  --accent-2: #1a4c8c;
+  --accent-3: #2a7a3a;
+  --gold: #b8941a;
+
+  /* AI brand accents */
+  --chatgpt: #10a37f;
+  --claude: #c96442;
+  --gemini: #4285f4;
+  --perplexity: #20b1c9;
+  --grok: #1d9bf0;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+
+  --col: min(72ch, 100%);
+  --wide: min(120ch, 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.72;
+  font-size: 17px;
+  overflow-x: hidden;
+}
+
+/* GRAIN TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* HEADER / NAV */
+.site-header {
+  border-bottom: 1px solid var(--paper-rule);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.site-header-inner {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.site-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+.site-nav a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-mid);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.site-nav a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 18ch;
+  margin-bottom: 1.5rem;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-dek {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-style: italic;
+  color: var(--ink-mid);
+  max-width: 58ch;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+}
+.hero-read {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.hero-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.pill-chatgpt { color: var(--chatgpt); }
+.pill-claude  { color: var(--claude); }
+.pill-gemini  { color: var(--gemini); }
+.pill-perplexity { color: var(--perplexity); }
+.pill-grok    { color: var(--grok); }
+
+.hero-rule {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ink) 0%, transparent 100%);
+  margin: 3rem 0 0;
+}
+
+/* AI INDICATOR BAR */
+.ai-bar {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.ai-bar-item {
+  flex: 1;
+  padding: 1.1rem 1.2rem;
+  border-top: 3px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+  text-align: center;
+}
+.ai-bar-item:hover { background: rgba(0,0,0,0.03); }
+.ai-bar-item.active-chatgpt { border-top-color: var(--chatgpt); }
+.ai-bar-item.active-claude  { border-top-color: var(--claude); }
+.ai-bar-item.active-gemini  { border-top-color: var(--gemini); }
+.ai-bar-item.active-perplexity { border-top-color: var(--perplexity); }
+.ai-bar-item.active-grok    { border-top-color: var(--grok); }
+.ai-bar-item a {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.ai-bar-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+}
+.ai-bar-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* LAYOUT WRAPPER */
+.content-wrap {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 4rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .content-wrap { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+.main-content { min-width: 0; padding: 4rem 0; }
+
+/* SIDEBAR */
+.sidebar {
+  padding-top: 4rem;
+  position: sticky;
+  top: 72px;
+}
+.sidebar-section {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+  margin-bottom: 2.5rem;
+}
+.sidebar-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1rem;
+}
+.sidebar-nav {
+  list-style: none;
+}
+.sidebar-nav li {
+  border-bottom: 1px solid var(--paper-rule);
+  padding: 0.5rem 0;
+}
+.sidebar-nav a {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink-mid);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.15s;
+}
+.sidebar-nav a:hover { color: var(--accent); }
+.sidebar-nav .num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  width: 20px;
+}
+.price-card {
+  background: var(--paper-warm);
+  border: 1px solid var(--paper-rule);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.6rem;
+}
+.price-card-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.price-card-price {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+.price-card-note {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+/* INTRO SECTION */
+.intro-section {
+  border-top: 3px solid var(--ink);
+  padding-top: 2rem;
+  margin-bottom: 4rem;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1.5rem;
+}
+.intro-lede {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+p { margin-bottom: 1.2rem; color: var(--ink-mid); }
+
+/* AI SECTIONS */
+.ai-section {
+  margin-bottom: 5rem;
+  scroll-margin-top: 80px;
+}
+.ai-section-header {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.ai-number {
+  font-family: var(--serif);
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--paper-rule);
+  user-select: none;
+}
+.ai-header-text {}
+.ai-section-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.ai-section-title {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.ai-section-sub {
+  font-size: 14px;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* Color themes per AI */
+.section-chatgpt .ai-section-eyebrow { color: var(--chatgpt); }
+.section-chatgpt .ai-section-title em { color: var(--chatgpt); }
+.section-chatgpt .callout-box { border-left-color: var(--chatgpt); }
+.section-chatgpt .new-badge { background: var(--chatgpt); }
+
+.section-claude .ai-section-eyebrow { color: var(--claude); }
+.section-claude .ai-section-title em { color: var(--claude); }
+.section-claude .callout-box { border-left-color: var(--claude); }
+.section-claude .new-badge { background: var(--claude); }
+
+.section-gemini .ai-section-eyebrow { color: var(--gemini); }
+.section-gemini .ai-section-title em { color: var(--gemini); }
+.section-gemini .callout-box { border-left-color: var(--gemini); }
+.section-gemini .new-badge { background: var(--gemini); }
+
+.section-perplexity .ai-section-eyebrow { color: var(--perplexity); }
+.section-perplexity .ai-section-title em { color: var(--perplexity); }
+.section-perplexity .callout-box { border-left-color: var(--perplexity); }
+.section-perplexity .new-badge { background: var(--perplexity); }
+
+.section-grok .ai-section-eyebrow { color: var(--grok); }
+.section-grok .ai-section-title em { color: var(--grok); }
+.section-grok .callout-box { border-left-color: var(--grok); }
+.section-grok .new-badge { background: var(--grok); }
+
+/* WHAT IS NEW CARDS */
+.new-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 1.5rem 0 2rem;
+}
+.new-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--paper-warm);
+  border: 1px solid var(--paper-rule);
+  transition: transform 0.15s;
+}
+.new-item:hover { transform: translateX(4px); }
+.new-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  padding: 3px 7px;
+  align-self: start;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.new-item-title {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.new-item-desc {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* CALLOUT BOX */
+.callout-box {
+  border-left: 4px solid var(--ink);
+  padding: 1.2rem 1.5rem;
+  margin: 2rem 0;
+  background: var(--paper-warm);
+}
+.callout-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.6rem;
+}
+.callout-text {
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  font-style: italic;
+  margin: 0;
+}
+
+/* PRICING STRIP */
+.pricing-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1px;
+  background: var(--paper-rule);
+  border: 1px solid var(--paper-rule);
+  margin: 1.5rem 0;
+}
+.pricing-strip-item {
+  background: var(--paper);
+  padding: 1rem;
+}
+.pricing-tier {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.3rem;
+}
+.pricing-amount {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.pricing-note {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+/* H2 headings inside content */
+.main-content h2 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 2.5rem 0 0.8rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--paper-rule);
+  padding-bottom: 0.5rem;
+}
+
+/* SECTION RULE */
+.section-rule {
+  border: none;
+  border-top: 1px solid var(--paper-rule);
+  margin: 4rem 0;
+}
+
+/* COMPARISON TABLES */
+.comparison-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0 2.5rem;
+  border: 1px solid var(--paper-rule);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead tr {
+  background: var(--ink);
+}
+thead th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+}
+thead th:first-child {
+  background: #000;
+}
+tbody tr:nth-child(even) { background: var(--paper-warm); }
+tbody tr:nth-child(odd)  { background: var(--paper); }
+tbody tr:hover { background: #efe9dd; }
+tbody td {
+  padding: 9px 14px;
+  color: var(--ink-mid);
+  border-bottom: 1px solid var(--paper-rule);
+  vertical-align: top;
+}
+tbody td:first-child {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* color dots for AI names in tables */
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.dot-chatgpt    { background: var(--chatgpt); }
+.dot-claude     { background: var(--claude); }
+.dot-gemini     { background: var(--gemini); }
+.dot-perplexity { background: var(--perplexity); }
+.dot-grok       { background: var(--grok); }
+
+/* WINNER BADGES in tables */
+.win { font-size: 10px; font-family: var(--mono); font-weight: 500; padding: 1px 6px; margin-left: 4px; border-radius: 2px; vertical-align: middle; }
+.win-g { background: #e6f5ec; color: var(--accent-3); }
+.win-b { background: #e8f0fb; color: var(--accent-2); }
+
+/* WHY YOU NEED ALL 5 */
+.when-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.when-card {
+  background: var(--paper-warm);
+  border: 1px solid var(--paper-rule);
+  padding: 1.5rem;
+  border-top: 3px solid;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.when-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+.when-card-chatgpt    { border-top-color: var(--chatgpt); }
+.when-card-claude     { border-top-color: var(--claude); }
+.when-card-gemini     { border-top-color: var(--gemini); }
+.when-card-perplexity { border-top-color: var(--perplexity); }
+.when-card-grok       { border-top-color: var(--grok); }
+.when-card-title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: var(--ink);
+}
+.when-list {
+  list-style: none;
+  padding: 0;
+}
+.when-list li {
+  font-size: 13.5px;
+  color: var(--ink-mid);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--paper-rule);
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.45;
+  margin: 0;
+}
+.when-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.when-list li:last-child { border-bottom: none; }
+
+/* FAQ */
+.faq-list {
+  margin: 1.5rem 0;
+}
+.faq-item {
+  border-top: 1px solid var(--paper-rule);
+  padding: 1.2rem 0;
+}
+.faq-item:last-child { border-bottom: 1px solid var(--paper-rule); }
+.faq-q {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq-q::after {
+  content: '+';
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a {
+  font-size: 15px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  display: none;
+  margin: 0;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* BOTTOM LINE */
+.bottom-line {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3rem;
+  margin: 4rem 0 2rem;
+}
+.bottom-line-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1.2rem;
+}
+.bottom-line p {
+  color: rgba(255,255,255,0.82);
+  font-size: 15.5px;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.bottom-line p:last-child { margin-bottom: 0; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--paper-rule);
+  padding: 2rem;
+  text-align: center;
+}
+footer p {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero { animation: fadeUp 0.6s ease both; }
+.ai-bar { animation: fadeUp 0.6s 0.1s ease both; }
+
+.ai-section { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.ai-section.visible { opacity: 1; transform: translateY(0); }
+
+/* Reading progress */
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 200;
+  transition: width 0.1s linear;
+}
+
+/* ═══ FUNNEL / NEWSLETTER ═══ */
+.funnel-hero {
+  background: linear-gradient(135deg, #0e0e0e 0%, #1a1a2e 50%, #16213e 100%);
+  border-radius: 4px;
+  padding: 3.5rem 3rem;
+  margin: 3rem 0;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.funnel-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(201,100,66,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(26,76,140,0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.funnel-hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--claude);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.funnel-hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--claude);
+}
+.funnel-hero h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 1rem;
+  line-height: 1.25;
+  border: none;
+  padding: 0;
+}
+.funnel-hero h3 em {
+  font-style: italic;
+  color: #f0c070;
+}
+.funnel-hero-desc {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  max-width: 52ch;
+  margin-bottom: 2rem;
+}
+.funnel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.funnel-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.8);
+  font-family: var(--mono);
+}
+.funnel-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  max-width: 480px;
+}
+.funnel-form input[type="email"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.8rem 1.1rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 3px;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.funnel-form input[type="email"]::placeholder { color: rgba(255,255,255,0.35); }
+.funnel-form input[type="email"]:focus { border-color: var(--claude); }
+.funnel-form button {
+  padding: 0.8rem 1.5rem;
+  background: var(--claude);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.funnel-form button:hover { background: #b8532f; transform: translateY(-1px); }
+.funnel-form button:active { transform: translateY(0); }
+.funnel-fine {
+  margin-top: 0.9rem;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  font-family: var(--mono);
+}
+
+/* Mid-article funnel strip */
+.funnel-strip {
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  padding: 2.5rem 2.5rem;
+  margin: 3rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  background: var(--paper-warm);
+}
+.funnel-strip-left {}
+.funnel-strip-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+.funnel-strip-title {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+.funnel-strip-desc {
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  margin: 0;
+}
+.funnel-strip-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.1s;
+}
+.funnel-strip-cta:hover { background: var(--accent); transform: translateY(-1px); }
+.funnel-strip-cta svg { flex-shrink: 0; }
+
+/* Sidebar funnel widget */
+.funnel-sidebar {
+  background: linear-gradient(160deg, #0e0e0e 0%, #1a1a2e 100%);
+  border-radius: 4px;
+  padding: 1.6rem;
+  color: #fff;
+  margin-bottom: 0;
+}
+.funnel-sidebar-eyebrow {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--claude);
+  margin-bottom: 0.7rem;
+}
+.funnel-sidebar-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.6rem;
+  line-height: 1.3;
+}
+.funnel-sidebar-title em { font-style: italic; color: #f0c070; }
+.funnel-sidebar-desc {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+}
+.funnel-sidebar input[type="email"] {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-family: var(--sans);
+  outline: none;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.funnel-sidebar input[type="email"]::placeholder { color: rgba(255,255,255,0.3); }
+.funnel-sidebar input[type="email"]:focus { border-color: var(--claude); }
+.funnel-sidebar button {
+  width: 100%;
+  padding: 0.7rem;
+  background: var(--claude);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.funnel-sidebar button:hover { background: #b8532f; }
+.funnel-sidebar-fine {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.3);
+  font-family: var(--mono);
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+/* Success state */
+.funnel-success {
+  display: none;
+  text-align: center;
+  padding: 1rem 0;
+}
+.funnel-success-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.funnel-success-text {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+.funnel-success-sub {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+}
+
+@media (max-width: 640px) {
+  .funnel-strip { grid-template-columns: 1fr; }
+  .funnel-hero { padding: 2.5rem 1.8rem; }
+}
+
+/* ── Kit / ConvertKit widget overrides ── */
+.ck-widget-wrap { max-width: 480px; }
+
+/* Strip default form chrome */
+.ck-widget-wrap .formkit-form,
+.ck-widget-wrap .formkit-form [data-style="clean"] {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+}
+
+/* Fields row — keep side-by-side on wide, stack on narrow */
+.ck-widget-wrap .seva-fields.formkit-fields {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.6rem !important;
+  margin: 0 !important;
+}
+.ck-widget-wrap .formkit-field {
+  flex: 1 1 180px !important;
+  margin: 0 !important;
+}
+.ck-widget-wrap .formkit-submit {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+/* Email input — dark glass look to match dark banner bg */
+.ck-widget-wrap .formkit-input {
+  background: rgba(255,255,255,0.09) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  border-radius: 3px !important;
+  color: #fff !important;
+  font-family: var(--sans) !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  padding: 0.8rem 1rem !important;
+  line-height: 1.4 !important;
+  transition: border-color 0.2s !important;
+}
+.ck-widget-wrap .formkit-input::placeholder { color: rgba(255,255,255,0.38) !important; }
+.ck-widget-wrap .formkit-input:focus {
+  border-color: var(--claude) !important;
+  outline: none !important;
+  background: rgba(255,255,255,0.13) !important;
+}
+
+/* Submit button — page accent color */
+.ck-widget-wrap .formkit-submit {
+  background-color: var(--claude) !important;
+  border-radius: 3px !important;
+  font-family: var(--sans) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  padding: 0 !important;
+  border: none !important;
+  transition: background 0.2s, transform 0.1s !important;
+}
+.ck-widget-wrap .formkit-submit:hover { background-color: #b8532f !important; transform: translateY(-1px); }
+.ck-widget-wrap .formkit-submit > span {
+  padding: 0.8rem 1.4rem !important;
+  display: block !important;
+}
+
+/* Sidebar variant — slightly smaller */
+.ck-sidebar .formkit-input { font-size: 0.82rem !important; padding: 0.65rem 0.85rem !important; }
+.ck-sidebar .formkit-submit { font-size: 0.82rem !important; }
+.ck-sidebar .seva-fields.formkit-fields { flex-direction: column !important; }
+.ck-sidebar .formkit-field,
+.ck-sidebar .formkit-submit { flex: 1 0 100% !important; }
+
+/* "Built with Kit" branding — dim it to match page */
+.ck-widget-wrap .formkit-powered-by-convertkit-container {
+  justify-content: flex-start !important;
+  margin-top: 0.5rem !important;
+}
+.ck-widget-wrap .formkit-powered-by-convertkit {
+  opacity: 0.35 !important;
+  filter: invert(1) brightness(2) !important;
+}
+.ck-widget-wrap .formkit-powered-by-convertkit:hover { opacity: 0.7 !important; }
+
+/* Error alerts */
+.ck-widget-wrap .formkit-alert-error {
+  background: rgba(242,100,59,0.15) !important;
+  border-color: rgba(242,100,59,0.4) !important;
+  color: #ffaa88 !important;
+  border-radius: 3px !important;
+}
+
+/* PRINT / SCHEMA friendly */
+@media print {
+  .site-header, #progress, .sidebar { display: none; }
+  .content-wrap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div id="progress"></div>
+
+<!-- STRUCTURED DATA FOR SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Top 5 LLMs in 2026: ChatGPT, Claude, Gemini, Perplexity and Grok",
+  "description": "A comprehensive breakdown of the top 5 AI models in 2026. What each is best at, what is new, pricing comparisons, and capability analysis across ChatGPT, Claude, Gemini, Perplexity, and Grok.",
+  "datePublished": "2026-03-13",
+  "dateModified": "2026-03-13",
+  "articleSection": "AI Strategy",
+  "keywords": "ChatGPT 2026, Claude AI, Gemini AI, Perplexity AI, Grok xAI, best AI model 2026, LLM comparison, AI pricing",
+  "author": { "@type": "Organization", "name": "AI Research Desk" },
+  "publisher": { "@type": "Organization", "name": "AI Strategy Series" },
+  "mainEntityOfPage": { "@type": "WebPage" }
+}
+</script>
+
+<!-- NAV -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <span class="site-tag">AI Strategy Series · March 2026</span>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="#chatgpt">ChatGPT</a></li>
+        <li><a href="#claude">Claude</a></li>
+        <li><a href="#gemini">Gemini</a></li>
+        <li><a href="#perplexity">Perplexity</a></li>
+        <li><a href="#grok">Grok</a></li>
+        <li><a href="#compare">Compare</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">AI Strategy · Comprehensive Guide</div>
+  <h1 class="hero-title">The Top 5 <em>LLMs</em> in 2026</h1>
+  <p class="hero-dek">A straight-talking breakdown of what each AI is genuinely good at, what is new, what each costs, how they compare, and why you actually need all five in your toolkit right now.</p>
+  <div class="hero-meta">
+    <span class="hero-date">MARCH 13, 2026</span>
+    <span class="hero-read">35 min read · 6,700 words</span>
+  </div>
+  <div class="hero-pills" style="margin-top:1rem;">
+    <span class="pill pill-chatgpt">ChatGPT</span>
+    <span class="pill pill-claude">Claude</span>
+    <span class="pill pill-gemini">Gemini</span>
+    <span class="pill pill-perplexity">Perplexity</span>
+    <span class="pill pill-grok">Grok</span>
+  </div>
+  <div class="hero-rule"></div>
+</div>
+
+<!-- AI QUICK NAV BAR -->
+<div class="ai-bar" role="navigation" aria-label="Jump to AI section">
+  <div class="ai-bar-item active-chatgpt">
+    <a href="#chatgpt"><span class="ai-bar-num">01</span><span class="ai-bar-name">ChatGPT</span></a>
+  </div>
+  <div class="ai-bar-item active-claude">
+    <a href="#claude"><span class="ai-bar-num">02</span><span class="ai-bar-name">Claude</span></a>
+  </div>
+  <div class="ai-bar-item active-gemini">
+    <a href="#gemini"><span class="ai-bar-num">03</span><span class="ai-bar-name">Gemini</span></a>
+  </div>
+  <div class="ai-bar-item active-perplexity">
+    <a href="#perplexity"><span class="ai-bar-num">04</span><span class="ai-bar-name">Perplexity</span></a>
+  </div>
+  <div class="ai-bar-item active-grok">
+    <a href="#grok"><span class="ai-bar-num">05</span><span class="ai-bar-name">Grok</span></a>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="content-wrap">
+<main class="main-content">
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="section-label">Introduction</div>
+    <p class="intro-lede">Here is the thing nobody tells you when you first start using AI. There is no single tool that does everything well.</p>
+    <p>People who make the most money with AI are not loyal to a single platform. They treat these tools like specialists. You would not ask your accountant to write your ad copy. Same deal here. ChatGPT handles professional workflows like a seasoned operator. Claude writes and reasons with a depth that makes clients think you hired an extra person. Gemini is plugged directly into Google's ecosystem in ways nothing else can match. Perplexity finds and cites real-time information faster than any human researcher ever could. And Grok has access to the live firehose of X, where breaking news and real opinion surface first.</p>
+    <p>This guide goes deep on all five. We cover what is new as of March 2026, what each one is best at, what each costs, and how they compare across every category that matters.</p>
+  </section>
+
+  <!-- ═══ FUNNEL 1: HERO BANNER ═══ -->
+  <div class="funnel-hero">
+    <div class="funnel-hero-eyebrow">Free Download</div>
+    <h3>Get <em>The AI Conductor's Playbook</em></h3>
+    <p class="funnel-hero-desc">Subscribe to our newsletter and receive an instant free download. Learn how to orchestrate AI models, build autonomous agent pipelines with OpenClaw, and turn that power into a real income stream in 2026.</p>
+    <div class="funnel-pills">
+      <span class="funnel-pill">AI Orchestration</span>
+      <span class="funnel-pill">OpenClaw Pipelines</span>
+      <span class="funnel-pill">Agent Automation</span>
+      <span class="funnel-pill">Income Strategies</span>
+    </div>
+    <div class="ck-widget-wrap">
+      <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+      <form action="https://app.kit.com/forms/9196088/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9196088" data-uid="1cc9ff184a" data-format="inline" data-version="5" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(255, 255, 255); background-color: rgb(102, 4, 207); border-radius: 4px; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Subscribe</span></button></div><div class="formkit-powered-by-convertkit-container"><a href="https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic" data-element="powered-by" class="formkit-powered-by-convertkit" data-variant="dark" target="_blank" rel="nofollow">Built with Kit</a></div></div></form>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 01 CHATGPT ═══════════════ -->
+  <section class="ai-section section-chatgpt" id="chatgpt">
+    <div class="ai-section-header">
+      <div class="ai-number">01</div>
+      <div class="ai-header-text">
+        <div class="ai-section-eyebrow">OpenAI · GPT-5.4</div>
+        <h2 class="ai-section-title" style="border:none;padding:0;margin:0 0 0.4rem;">ChatGPT</h2>
+        <div class="ai-section-sub">The generalist powerhouse with the biggest ecosystem</div>
+      </div>
+    </div>
+
+    <p>ChatGPT is the original mainstream AI assistant and it is still the one most people reach for first. OpenAI has turned it into a full professional platform in 2026. GPT-5.4 was released March 5, 2026, and it is the first general-purpose model OpenAI has shipped with native computer use built directly in. On the GDPval benchmark, which tests AI performance across 44 real occupations, GPT-5.4 matches or exceeds industry professionals in 83% of comparisons. That is the best score any AI has posted on that benchmark.</p>
+
+    <h2>What is new in 2026</h2>
+
+    <div class="new-items">
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Native Computer Use</div>
+          <p class="new-item-desc">GPT-5.4 is the first general-purpose model with computer use built in. It observes your screen, clicks, types, navigates, and fills out forms. Scores 75% on OSWorld. Previous computer use from OpenAI was a separate, bolted-on system.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Tool Search: 47% Token Cost Reduction</div>
+          <p class="new-item-desc">Instead of loading all tool definitions into the prompt, GPT-5.4 looks up tools on demand from a lightweight index. Across 250 tested tasks, this cut total token usage by 47% with no drop in accuracy.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Interactive Learning Widgets</div>
+          <p class="new-item-desc">Ask about math or science concepts and ChatGPT builds live interactive modules where you manipulate variables and watch graphs update in real time. Launched with 70+ topics.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">Updated</span>
+        <div>
+          <div class="new-item-title">Deep Workspace Integrations</div>
+          <p class="new-item-desc">Gmail, Google Calendar, SharePoint, Teams, Slack, and GitHub now connect natively. ChatGPT reads and acts on what is already in your inbox and calendar without you pasting anything in.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">Retired</span>
+        <div>
+          <div class="new-item-title">GPT-5.1 Retired March 11, GPT-4o Retiring April 3</div>
+          <p class="new-item-desc">The entire pre-5.4 lineup is being consolidated. GPT-5.4 Thinking is the new default for Plus, Team, and Pro users. GPT-5.2 Thinking retires June 5, 2026.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-label">Best at</div>
+      <p class="callout-text">Professional knowledge work across almost any occupation. Drafting legal documents, financial summaries, sales emails, project plans, and research reports at a quality that competes with trained professionals. Also the best platform for publishing an AI-powered product without writing code, through the GPT Store.</p>
+    </div>
+
+    <h2>Pricing</h2>
+    <div class="pricing-strip">
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Free</div>
+        <div class="pricing-amount">$0</div>
+        <div class="pricing-note">Limited GPT-5.4 access</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Go</div>
+        <div class="pricing-amount">$8<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">More capacity, includes ads</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Plus</div>
+        <div class="pricing-amount">$20<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Full GPT-5.4 Thinking</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Business</div>
+        <div class="pricing-amount">$25<span style="font-size:0.7em">/seat</span></div>
+        <div class="pricing-note">Annual billing, privacy</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-amount">$200<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">GPT-5.4 Pro, Sora, unlimited</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-faint);margin-top:-0.5rem;"><strong>API:</strong> $2.50 input / $15.00 output per million tokens. Note: over 272K tokens in a session, input rate doubles to $5.00/M.</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ═══════════════ 02 CLAUDE ═══════════════ -->
+  <section class="ai-section section-claude" id="claude">
+    <div class="ai-section-header">
+      <div class="ai-number">02</div>
+      <div class="ai-header-text">
+        <div class="ai-section-eyebrow">Anthropic · Claude 4.6</div>
+        <h2 class="ai-section-title" style="border:none;padding:0;margin:0 0 0.4rem;">Claude</h2>
+        <div class="ai-section-sub">The deep thinker and the best model for coding and computer use</div>
+      </div>
+    </div>
+
+    <p>Claude is built by Anthropic and holds the number one position on SWE-bench, the industry's hardest software engineering benchmark, with Opus 4.6 scoring 80.9%. The tone is warm, it pushes back when it disagrees, admits when it does not know something, and has a character that stays consistent across long sessions. For developers, engineering teams, technical writers, and researchers, Claude is the default choice in 2026.</p>
+
+    <h2>What is new in 2026</h2>
+    <div class="new-items">
+      <div class="new-item">
+        <span class="new-badge">Top Rank</span>
+        <div>
+          <div class="new-item-title">94% OSWorld Computer Use</div>
+          <p class="new-item-desc">Sonnet 4.6 achieves 94% on OSWorld-Verified, the toughest real-world computer use benchmark. The human baseline is 72.4%. Claude is 22 points above it. GPT-5.4 scores 75% on the same benchmark.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">1M Token Context via Standard API</div>
+          <p class="new-item-desc">Not behind a premium gate. Available to any API user now via the context-1m-2025-08-07 beta header. 1 million tokens is roughly 750,000 words. Feed in entire codebases or document libraries in one session.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Adaptive Thinking</div>
+          <p class="new-item-desc">Claude decides dynamically how much reasoning to apply based on complexity. Quick questions get fast answers. Hard technical problems get deep, deliberate reasoning. You do not choose a mode.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Agent Teams</div>
+          <p class="new-item-desc">Multiple Opus 4.6 agents collaborating autonomously. Anthropic demonstrated 16 agents writing a C compiler in Rust from scratch with no human involvement in the actual coding process.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">$2.5B ARR</span>
+        <div>
+          <div class="new-item-title">Claude Code: The Developer Market Leader</div>
+          <p class="new-item-desc">A command-line coding agent that reached $1B ARR in six months, faster than any enterprise software product in history. Now tracking toward $2.5B ARR with 29M daily installs. Top 3 coding tool among professional developers globally.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-label">Best at</div>
+      <p class="callout-text">Software engineering with the number one global benchmark position. Computer use automation at 94% accuracy. Long document analysis at 1M token scale. Any task where you want reasoning that sounds like a thoughtful person wrote it, not an AI guessing what one sounds like.</p>
+    </div>
+
+    <h2>Pricing</h2>
+    <div class="pricing-strip">
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-amount">$20<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Sonnet 4.6, generous limits</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Max</div>
+        <div class="pricing-amount">$100<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Opus 4.6, higher limits</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Team</div>
+        <div class="pricing-amount">$25<span style="font-size:0.7em">/seat</span></div>
+        <div class="pricing-note">Workspace tools</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-amount">Custom</div>
+        <div class="pricing-note">SSO, compliance, SLAs</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-faint);margin-top:-0.5rem;"><strong>API:</strong> Sonnet 4.6: $3.00/$15.00 per million tokens. Opus 4.6: $5.00/$25.00. Haiku 4.5: budget tier. All models at 50% off with batch pricing.</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ═══════════════ 03 GEMINI ═══════════════ -->
+  <section class="ai-section section-gemini" id="gemini">
+    <div class="ai-section-header">
+      <div class="ai-number">03</div>
+      <div class="ai-header-text">
+        <div class="ai-section-eyebrow">Google · Gemini 3.1 Pro</div>
+        <h2 class="ai-section-title" style="border:none;padding:0;margin:0 0 0.4rem;">Gemini</h2>
+        <div class="ai-section-sub">The multimodal giant with the deepest ecosystem integration</div>
+      </div>
+    </div>
+
+    <p>Gemini plays a completely different game from the others on this list. Google has spent decades building the world's most comprehensive information infrastructure. Search, Gmail, Drive, Docs, Sheets, Maps, YouTube, Android. Gemini runs across all of it. If your daily work happens inside Google Workspace, Gemini is not just a nice add-on. It is embedded directly inside the actual interfaces, working on your actual data, with your actual communication history as context.</p>
+
+    <h2>What is new in 2026</h2>
+    <div class="new-items">
+      <div class="new-item">
+        <span class="new-badge">Flagship</span>
+        <div>
+          <div class="new-item-title">Gemini 3.1 Pro Now Live</div>
+          <p class="new-item-desc">Google released Gemini 3 in January 2026 and iterated to 3.1 Pro by March. The Gemini 3 Pro Preview was deprecated on March 9, 2026. Gemini 3.1 brings significantly stronger agentic capabilities and reasoning.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Jules: Async Coding Agent</div>
+          <p class="new-item-desc">Built on Gemini 3 Pro, Jules reads your codebase, understands your intent across multiple tasks simultaneously, and works through them in the background. Integrates with GitHub. For Google Workspace teams, this is the natural fit over alternatives.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Chrome Auto-Browse</div>
+          <p class="new-item-desc">Gemini in Chrome navigates websites and completes multi-step tasks autonomously. Book travel, fill out forms, compare options across multiple sites without you directing each step. Pro and Ultra subscribers in the US.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">Updated</span>
+        <div>
+          <div class="new-item-title">NotebookLM with 5x More Capabilities</div>
+          <p class="new-item-desc">Upload documents, papers, books, or transcripts. NotebookLM creates an intelligent research assistant that answers questions and generates audio overviews. Ultra subscribers now get 5x more overviews and expanded notebook features.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Complete Creative Suite: Veo 3.1, Lyria 3, Nano Banana Pro</div>
+          <p class="new-item-desc">Video generation (Veo 3.1), music generation (Lyria 3), and image generation (Nano Banana Pro) all in one subscription. Google has quietly assembled one of the most complete creative media generation platforms in the industry.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-label">Best at</div>
+      <p class="callout-text">Anything living inside Google Workspace. If you are spending serious time in Gmail, Docs, Sheets, and Drive every day, Gemini Pro integration is the highest-ROI AI subscription available. Also the best for multimodal work involving video, and for researchers using NotebookLM.</p>
+    </div>
+
+    <h2>Pricing</h2>
+    <div class="pricing-strip">
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Free</div>
+        <div class="pricing-amount">$0</div>
+        <div class="pricing-note">Gemini 2.5 Flash, 15GB</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">AI Pro</div>
+        <div class="pricing-amount">$19.99<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Gemini 2.5 Pro + Workspace</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">AI Ultra</div>
+        <div class="pricing-amount">~$42<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">$124.99/3 months, top tier</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Workspace</div>
+        <div class="pricing-amount">$30<span style="font-size:0.7em">/seat</span></div>
+        <div class="pricing-note">Enterprise teams</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-faint);margin-top:-0.5rem;"><strong>API:</strong> Gemini 2.5 Pro: $1.25/$10.00 per million tokens. Gemini 3.1 Pro: $2.00/$12.00. Flash: $0.30/$2.50. Flash-Lite: $0.10/$0.40. Note: costs double over 200K tokens per session.</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ═══════════════ 04 PERPLEXITY ═══════════════ -->
+  <section class="ai-section section-perplexity" id="perplexity">
+    <div class="ai-section-header">
+      <div class="ai-number">04</div>
+      <div class="ai-header-text">
+        <div class="ai-section-eyebrow">Perplexity AI · $21B Valuation</div>
+        <h2 class="ai-section-title" style="border:none;padding:0;margin:0 0 0.4rem;">Perplexity</h2>
+        <div class="ai-section-sub">The research engine that cites its sources and never guesses</div>
+      </div>
+    </div>
+
+    <p>Perplexity is different from the other four in a fundamental way. The others are primarily language models that can sometimes search the web. Perplexity is primarily a search and research engine that uses AI to synthesise what it finds. Every answer comes with citations you can click and verify. In February 2026, they discontinued AI-integrated advertising and moved to a fully subscription-first model, stating the reason was preserving user trust in the answer engine.</p>
+
+    <h2>What is new in 2026</h2>
+    <div class="new-items">
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Model Council: Compare Multiple AIs Side by Side</div>
+          <p class="new-item-desc">Launched February 5, 2026. Instead of one model's answer, Model Council lets you compare outputs from multiple LLMs simultaneously. See what GPT-5.2 says, what Claude 4.6 says, and how they differ, all from inside Perplexity.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Perplexity Computer: Full Agentic System</div>
+          <p class="new-item-desc">Launched February 25, 2026. Give it a high-level goal, it breaks it into steps, spins up sub-agents, runs them across 19 AI models, and keeps going until the job is finished. Designed for workflows lasting hours, days, or weeks. $200/month Max tier.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">Live</span>
+        <div>
+          <div class="new-item-title">Comet AI Browser (Free Download)</div>
+          <p class="new-item-desc">Perplexity's Chromium-based browser with research built directly into every browsing session. Generate page summaries, conduct research about topics you encounter, compose emails, all without switching tools.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">$750M</span>
+        <div>
+          <div class="new-item-title">Microsoft Azure Partnership</div>
+          <p class="new-item-desc">January 2026: a three-year, $750 million commitment with Microsoft Azure securing GPU capacity for Deep Research and Model Council. $200M ARR by February 2026, up from $80M in late 2024. Valued at $21 billion.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-label">Best at</div>
+      <p class="callout-text">Real-time research with verifiable citations. If accuracy and source transparency matter, Perplexity is the tool you reach for first. Also the best option for comparing how multiple AI models answer the same question, and for producing research reports with actual citations you can share with clients.</p>
+    </div>
+
+    <h2>Pricing</h2>
+    <div class="pricing-strip">
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Free</div>
+        <div class="pricing-amount">$0</div>
+        <div class="pricing-note">Limited searches daily</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-amount">$20<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Advanced models, Research mode</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Max</div>
+        <div class="pricing-amount">$200<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Unlimited, Perplexity Computer</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Ent Pro</div>
+        <div class="pricing-amount">$40<span style="font-size:0.7em">/seat</span></div>
+        <div class="pricing-note">Teams, admin controls</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Ent Max</div>
+        <div class="pricing-amount">$325<span style="font-size:0.7em">/seat</span></div>
+        <div class="pricing-note">Max models, enterprise pipelines</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ═══════════════ 05 GROK ═══════════════ -->
+  <section class="ai-section section-grok" id="grok">
+    <div class="ai-section-header">
+      <div class="ai-number">05</div>
+      <div class="ai-header-text">
+        <div class="ai-section-eyebrow">xAI · Grok 4 / 4.1</div>
+        <h2 class="ai-section-title" style="border:none;padding:0;margin:0 0 0.4rem;">Grok</h2>
+        <div class="ai-section-sub">The X-native AI with the largest context window and real-time social data</div>
+      </div>
+    </div>
+
+    <p>Grok is built by xAI and has access to something no other AI on this list can claim: the full firehose of X in real time. Every tweet, every trending topic, every breaking conversation. Grok 3 scored 93.3% on the AIME 2025 mathematics competition. Grok 4 is now a full native reasoning model. And Grok 4.1 Fast offers the largest context window in the industry at 2 million tokens, priced at twenty cents per million input tokens, which is the most aggressive pricing from any major provider for a frontier-class model.</p>
+
+    <h2>What is new in 2026</h2>
+    <div class="new-items">
+      <div class="new-item">
+        <span class="new-badge">Flagship</span>
+        <div>
+          <div class="new-item-title">Grok 4: Always-On Reasoning</div>
+          <p class="new-item-desc">Grok 4 is a full reasoning model with always-on chain-of-thought. There is no option to turn reasoning off. xAI's position: for demanding tasks, you should always want the reasoning. Available to SuperGrok and Premium Plus subscribers.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">Beta</span>
+        <div>
+          <div class="new-item-title">Grok 4.1 Fast: 2M Context at $0.20/M Tokens</div>
+          <p class="new-item-desc">Currently in public beta. The largest context window available from any provider, 2 million tokens. Priced at $0.20 input and $0.50 output per million tokens. No other frontier model is priced this low. For high-volume API applications, this is a different category.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">Unique</span>
+        <div>
+          <div class="new-item-title">DeepSearch: Web Plus Live X Data</div>
+          <p class="new-item-desc">DeepSearch combines real-time web access with the live X data stream. For topics where public sentiment, breaking news, and institutional sources all matter simultaneously, this perspective does not exist anywhere else.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">New</span>
+        <div>
+          <div class="new-item-title">Business and Enterprise Plans</div>
+          <p class="new-item-desc">Launched December 2025. Business at $30/seat/month for teams that want Grok for professional work without the X platform bundled in. Enterprise with custom pricing and compliance features.</p>
+        </div>
+      </div>
+      <div class="new-item">
+        <span class="new-badge">$175/mo</span>
+        <div>
+          <div class="new-item-title">Free API Credits Program</div>
+          <p class="new-item-desc">New users get $25 on signup, plus an additional $150/month through the data sharing program. For developers testing Grok for production use, that is effectively $175 per month in free credits. No other major provider matches this.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-label">Best at</div>
+      <p class="callout-text">Real-time awareness of what is happening on X. If you need to know what people are saying about a topic, brand, or event right now, Grok is the only tool with direct access. Also the best value option for developers needing large context windows at the lowest possible API cost.</p>
+    </div>
+
+    <h2>Pricing</h2>
+    <div class="pricing-strip">
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Free (X)</div>
+        <div class="pricing-amount">$0</div>
+        <div class="pricing-note">Limited daily queries</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">X Premium</div>
+        <div class="pricing-amount">$8<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Basic Grok access + X features</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">SuperGrok</div>
+        <div class="pricing-amount">$30<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Grok 4, DeepSearch, standalone</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">X Premium+</div>
+        <div class="pricing-amount">$40<span style="font-size:0.7em">/mo</span></div>
+        <div class="pricing-note">Grok 4, ad-free X, bundled</div>
+      </div>
+      <div class="pricing-strip-item">
+        <div class="pricing-tier">Business</div>
+        <div class="pricing-amount">$30<span style="font-size:0.7em">/seat</span></div>
+        <div class="pricing-note">Team collaboration tools</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-faint);margin-top:-0.5rem;"><strong>API:</strong> Grok 4: $3.00/$15.00 per million tokens. Grok 4.1 Fast: $0.20/$0.50 per million tokens. 75% cached token discount across all models.</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ═══════════════ COMPARISON TABLES ═══════════════ -->
+  <section id="compare" style="scroll-margin-top:80px;">
+    <div class="section-label">Side by Side</div>
+    <h2 style="border-top:3px solid var(--ink);border-bottom:none;padding:1.5rem 0 0.5rem;margin:0 0 1.5rem;font-size:2rem;">Full Comparison</h2>
+
+    <h2>Capability comparison</h2>
+    <div class="comparison-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th><span class="dot dot-chatgpt"></span>ChatGPT</th>
+            <th><span class="dot dot-claude"></span>Claude</th>
+            <th><span class="dot dot-gemini"></span>Gemini</th>
+            <th><span class="dot dot-perplexity"></span>Perplexity</th>
+            <th><span class="dot dot-grok"></span>Grok</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Best use case</td><td>Professional knowledge work</td><td>Coding, reasoning, long docs</td><td>Google Workspace integration</td><td>Cited research, real-time facts</td><td>X/social data, breaking news</td></tr>
+          <tr><td>Coding quality</td><td>Strong, Codex integrated</td><td><strong>No.1 globally</strong> <span class="win win-g">Top</span><br>80.9% SWE-bench</td><td>Good with Jules agent</td><td>Not primary strength</td><td>Competitive, improving</td></tr>
+          <tr><td>Computer use</td><td>75% OSWorld (native)</td><td><strong>94% OSWorld</strong> <span class="win win-g">Top</span></td><td>Chrome auto-browse (US only)</td><td>Perplexity Computer agent</td><td>Not primary feature</td></tr>
+          <tr><td>Context window</td><td>1M (Codex/API only)</td><td>1M via API standard</td><td>1M (surcharge over 200K)</td><td>Varies by model used</td><td><strong>2M</strong> <span class="win win-g">Largest</span> (Grok 4.1)</td></tr>
+          <tr><td>Knowledge work</td><td><strong>83% GDPval</strong> <span class="win win-g">Top</span></td><td>Strong, no SOTA claim</td><td>Strong in Google context</td><td>Research synthesis focus</td><td>Good general reasoning</td></tr>
+          <tr><td>Real-time search</td><td>Yes, with integrations</td><td>Yes, via tools</td><td>Yes, Google Search native</td><td><strong>Yes, core feature with citations</strong></td><td>Yes, X + web live stream</td></tr>
+          <tr><td>Social/X data</td><td>No</td><td>No</td><td>No</td><td>No</td><td><strong>Yes, live firehose</strong> <span class="win win-b">Unique</span></td></tr>
+          <tr><td>Image generation</td><td>DALL-E native</td><td>Not available</td><td>Nano Banana Pro</td><td>Supported (Pro/Max)</td><td>Aurora (X platform)</td></tr>
+          <tr><td>Video generation</td><td>Sora native</td><td>Not available</td><td>Veo 3.1 (Pro/Ultra)</td><td>Veo 3.1 (Pro/Max)</td><td>Not available</td></tr>
+          <tr><td>App marketplace</td><td><strong>GPT Store</strong> <span class="win win-g">Millions of apps</span></td><td>None</td><td>Google ecosystem</td><td>None</td><td>X platform integration</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Subscription pricing comparison</h2>
+    <div class="comparison-wrap">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th><span class="dot dot-chatgpt"></span>ChatGPT</th><th><span class="dot dot-claude"></span>Claude</th><th><span class="dot dot-gemini"></span>Gemini</th><th><span class="dot dot-perplexity"></span>Perplexity</th><th><span class="dot dot-grok"></span>Grok</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Free</td><td>Yes, limited GPT-5.4</td><td>Yes, limited</td><td>Yes, Gemini 2.5 Flash</td><td>Yes, limited searches</td><td>Yes on X/Grok.com</td></tr>
+          <tr><td>Entry paid</td><td>$8/mo (Go)</td><td>$20/mo (Pro)</td><td>$19.99/mo (AI Pro)</td><td>$20/mo (Pro)</td><td>$8/mo (X Premium)</td></tr>
+          <tr><td>Individual sweet spot</td><td>$20/mo (Plus)</td><td>$20/mo (Pro)</td><td>$19.99/mo (AI Pro)</td><td>$20/mo (Pro)</td><td>$30/mo (SuperGrok)</td></tr>
+          <tr><td>Top consumer</td><td>$200/mo (Pro)</td><td>$100/mo (Max)</td><td>~$42/mo (Ultra)</td><td>$200/mo (Max)</td><td>$40/mo (X Premium+)</td></tr>
+          <tr><td>Teams/business</td><td>$25/seat (Business)</td><td>$25/seat (Team)</td><td>$30/seat (Workspace)</td><td>$40/seat (Ent Pro)</td><td>$30/seat (Business)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>API pricing comparison (per million tokens)</h2>
+    <div class="comparison-wrap">
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Input cost</th><th>Output cost</th><th>Context</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="dot dot-chatgpt"></span>GPT-5.4</td><td>$2.50</td><td>$15.00</td><td>1M (Codex/API)</td><td>Rate doubles over 272K in session</td></tr>
+          <tr><td><span class="dot dot-claude"></span>Claude Sonnet 4.6</td><td>$3.00</td><td>$15.00</td><td>1M (standard API)</td><td>50% off with batch pricing</td></tr>
+          <tr><td><span class="dot dot-claude"></span>Claude Opus 4.6</td><td>$5.00</td><td>$25.00</td><td>200K / 1M beta</td><td>Most capable Claude</td></tr>
+          <tr><td><span class="dot dot-gemini"></span>Gemini 2.5 Pro</td><td>$1.25</td><td>$10.00</td><td>1M</td><td>Doubles over 200K tokens</td></tr>
+          <tr><td><span class="dot dot-gemini"></span>Gemini 3.1 Pro</td><td>$2.00</td><td>$12.00</td><td>1M</td><td>Latest flagship</td></tr>
+          <tr><td><span class="dot dot-gemini"></span>Gemini 3 Flash</td><td>$0.50</td><td>$3.00</td><td>1M</td><td>Best mid-tier value</td></tr>
+          <tr><td><span class="dot dot-grok"></span>Grok 4</td><td>$3.00</td><td>$15.00</td><td>256K</td><td>75% cached token discount</td></tr>
+          <tr><td><span class="dot dot-grok"></span>Grok 4.1 Fast</td><td><strong>$0.20</strong> <span class="win win-g">Cheapest</span></td><td><strong>$0.50</strong></td><td><strong>2M</strong> <span class="win win-g">Largest</span></td><td>Public beta, 75% cached discount</td></tr>
+          <tr><td><span class="dot dot-perplexity"></span>Perplexity Sonar</td><td>Pay-as-you-go</td><td>Varies by model</td><td>Varies</td><td>Search-grounded API</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ═══ FUNNEL 2: MID-ARTICLE STRIP ═══ -->
+  <div class="funnel-strip">
+    <div class="funnel-strip-left">
+      <div class="funnel-strip-eyebrow">Free Playbook</div>
+      <div class="funnel-strip-title">Now learn how to use all five together as a money-making machine.</div>
+      <p class="funnel-strip-desc">The AI Conductor's Playbook shows you exactly how to orchestrate these models, wire them into autonomous agent pipelines with OpenClaw, and build an income stream around the stack.</p>
+    </div>
+    <a href="https://stackaible.github.io/AI-Playbook/" target="_blank" rel="noopener" class="funnel-strip-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Free
+    </a>
+  </div>
+
+  <!-- ═══════════════ WHY YOU NEED ALL FIVE ═══════════════ -->
+  <section>
+    <div class="section-label">Strategy</div>
+    <h2 style="border-top:3px solid var(--ink);border-bottom:none;padding:1.5rem 0 0.5rem;margin:0 0 0.5rem;font-size:2rem;">Why you actually need all five</h2>
+    <p>The people winning with AI are not loyal to a single platform. They route tasks to the right specialist. Here is the exact framework.</p>
+
+    <div class="when-grid">
+      <div class="when-card when-card-chatgpt">
+        <div class="when-card-title">Open ChatGPT when...</div>
+        <ul class="when-list">
+          <li>You are doing professional knowledge work like drafting contracts, financial summaries, or research documents</li>
+          <li>You want to publish an AI product to a large audience without writing code</li>
+          <li>You need native image or video generation in your workflow</li>
+          <li>Your team runs on M365 or Google Workspace and you want AI to act on what is already there</li>
+          <li>You need the broadest possible set of capabilities in one session</li>
+        </ul>
+      </div>
+      <div class="when-card when-card-claude">
+        <div class="when-card-title">Open Claude when...</div>
+        <ul class="when-list">
+          <li>You are writing, reviewing, or debugging code at a professional level</li>
+          <li>You have a large document, codebase, or archive that needs full analysis</li>
+          <li>You are running computer use automation and accuracy matters</li>
+          <li>You are building an agentic pipeline that needs to run for hours unsupervised</li>
+          <li>You want writing that sounds like a thoughtful person, not an AI imitating one</li>
+        </ul>
+      </div>
+      <div class="when-card when-card-gemini">
+        <div class="when-card-title">Open Gemini when...</div>
+        <ul class="when-list">
+          <li>You live in Gmail, Docs, Drive, or Sheets and want AI inside those tools</li>
+          <li>You are working with video content or YouTube at a level others cannot match</li>
+          <li>You need NotebookLM for turning uploaded documents into a research assistant</li>
+          <li>You want Google Search grounding so responses reflect what Google knows now</li>
+          <li>You are generating AI video, music, or images at production scale</li>
+        </ul>
+      </div>
+      <div class="when-card when-card-perplexity">
+        <div class="when-card-title">Open Perplexity when...</div>
+        <ul class="when-list">
+          <li>You need a factual answer about something happening right now, with verifiable sources</li>
+          <li>You are writing for a client that needs accurate, defensible, cited information</li>
+          <li>You want to compare how multiple AI models answer the same question</li>
+          <li>You are doing market research or competitive analysis using current web content</li>
+          <li>You need a deep research report generated automatically with citations</li>
+        </ul>
+      </div>
+      <div class="when-card when-card-grok">
+        <div class="when-card-title">Open Grok when...</div>
+        <ul class="when-list">
+          <li>You want to know what people on X are saying about a topic, brand, or event right now</li>
+          <li>You are in marketing and need real-time sentiment around a campaign before publishing</li>
+          <li>You are a financial analyst or journalist tracking public conversation live</li>
+          <li>You are a developer building high-volume API applications and cost per token matters</li>
+          <li>You need STEM reasoning at benchmark levels that rival the best in the world</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM LINE -->
+  <div class="bottom-line">
+    <div class="bottom-line-label">The bottom line</div>
+    <p>The total cost of running all five tools at a useful level is lower than most people think. Free tiers on ChatGPT, Gemini, Grok, and Perplexity cover a lot of ground. Claude Pro at twenty dollars and one of the Gemini tiers handles most daily professional work. If you use all five strategically, you can cover the full capability spectrum for under a hundred dollars a month.</p>
+    <p>ChatGPT for professional output. Claude for code and depth. Gemini for Google Workspace and visual media. Perplexity for accurate, cited research. Grok for real-time social intelligence. Each one makes you better at specific things. Combined, they make you genuinely hard to compete with.</p>
+    <p>All five platforms are shipping major capability updates every six to eight weeks. The comparison in this guide is accurate as of March 2026. Stay current. The tools are only getting better.</p>
+  </div>
+
+  <!-- ═══ FUNNEL 3: BOTTOM CTA ═══ -->
+  <div class="funnel-hero" style="margin-bottom:3rem;">
+    <div class="funnel-hero-eyebrow">You know the tools. Now build with them.</div>
+    <h3>Get <em>The AI Conductor's Playbook</em> — Free</h3>
+    <p class="funnel-hero-desc">Subscribe and download instantly. Step-by-step guide to orchestrating AI models, building autonomous OpenClaw agent pipelines, and creating a real income stream in 2026.</p>
+    <div class="ck-widget-wrap">
+      <form action="https://app.kit.com/forms/9196088/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9196088" data-uid="1cc9ff184a" data-format="inline" data-version="5" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(255, 255, 255); background-color: rgb(102, 4, 207); border-radius: 4px; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Subscribe</span></button></div><div class="formkit-powered-by-convertkit-container"><a href="https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic" data-element="powered-by" class="formkit-powered-by-convertkit" data-variant="dark" target="_blank" rel="nofollow">Built with Kit</a></div></div></form>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Which AI is best overall in 2026?</div>
+        <p class="faq-a">There is no single best AI in 2026. ChatGPT leads on professional knowledge work. Claude leads on coding and computer use. Gemini leads on Google Workspace integration. Perplexity leads on real-time research with verifiable citations. Grok leads on X social data and API cost efficiency. The right answer depends entirely on what you are trying to do.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the cheapest AI in 2026?</div>
+        <p class="faq-a">For API developers, Grok 4.1 Fast at twenty cents per million input tokens is the cheapest frontier model from any major provider. For consumer subscriptions, Perplexity Pro, Claude Pro, ChatGPT Plus, and Google AI Pro all cost twenty dollars per month. Free tiers on all five platforms cover casual use without any payment.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which AI is best for business use in 2026?</div>
+        <p class="faq-a">For technical businesses and dev agencies, Claude is the strongest choice because of coding depth and computer use accuracy. For content businesses and non-technical founders, ChatGPT is the best starting point because of the GPT Store. For any business running on Google Workspace, Gemini Pro pays for itself quickly. For research-heavy businesses, Perplexity is essential. For businesses where real-time social monitoring matters, Grok is irreplaceable.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you really need more than one AI tool?</div>
+        <p class="faq-a">Yes, if you are serious about using AI for work or business. Each platform has clear capabilities the others do not match. Running all five costs less than a single mid-tier SaaS subscription per month if you are strategic about which tiers you pay for. The people making the most money with AI in 2026 treat these tools like specialists on a team, not a single platform they hope covers everything.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the difference between GPT-5.4 and Claude Sonnet 4.6?</div>
+        <p class="faq-a">GPT-5.4 costs $2.50 per million input tokens and leads on professional knowledge work with an 83% GDPval score. Claude Sonnet 4.6 costs $3.00 per million input tokens and leads on coding quality and computer use accuracy, with a 94% OSWorld score compared to GPT-5.4's 75%. GPT-5.4 is better for knowledge work products. Sonnet 4.6 is better for engineering work and automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTNOTE -->
+  <p style="font-size:12px;color:var(--ink-faint);margin-top:3rem;border-top:1px solid var(--paper-rule);padding-top:1.5rem;">
+    Article published March 13, 2026. All pricing verified at time of writing from official platform pages. Benchmarks from independently published evaluations including SWE-bench, OSWorld-Verified, GDPval, and AIME. Prices in USD.
+  </p>
+
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="funnel-sidebar">
+      <div class="funnel-sidebar-eyebrow">Free Download</div>
+      <div class="funnel-sidebar-title">Get <em>The AI Conductor's Playbook</em></div>
+      <p class="funnel-sidebar-desc">Learn to orchestrate AI models, build agent pipelines with OpenClaw, and turn it into income in 2026.</p>
+      <div id="sidebar-funnel-form">
+        <div class="ck-widget-wrap ck-sidebar">
+          <form action="https://app.kit.com/forms/9196088/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9196088" data-uid="1cc9ff184a" data-format="inline" data-version="5" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(255, 255, 255); background-color: rgb(102, 4, 207); border-radius: 4px; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Subscribe</span></button></div><div class="formkit-powered-by-convertkit-container"><a href="https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic" data-element="powered-by" class="formkit-powered-by-convertkit" data-variant="dark" target="_blank" rel="nofollow">Built with Kit</a></div></div></form>
+        </div>
+      </div>
+      <div class="funnel-success" id="sidebar-success">
+        <div class="funnel-success-icon">🎉</div>
+        <div class="funnel-success-text">Check your inbox!</div>
+        <div class="funnel-success-sub">Your playbook download link is on its way.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Jump to section</div>
+    <ul class="sidebar-nav">
+      <li><a href="#chatgpt"><span class="num">01</span>ChatGPT</a></li>
+      <li><a href="#claude"><span class="num">02</span>Claude</a></li>
+      <li><a href="#gemini"><span class="num">03</span>Gemini</a></li>
+      <li><a href="#perplexity"><span class="num">04</span>Perplexity</a></li>
+      <li><a href="#grok"><span class="num">05</span>Grok</a></li>
+      <li><a href="#compare"><span class="num">--</span>Full Comparison</a></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Individual plan sweet spots</div>
+    <div class="price-card">
+      <div class="price-card-name" style="color:var(--chatgpt)">ChatGPT Plus</div>
+      <div class="price-card-price">$20 / month</div>
+      <div class="price-card-note">Full GPT-5.4 Thinking, best for most</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name" style="color:var(--claude)">Claude Pro</div>
+      <div class="price-card-price">$20 / month</div>
+      <div class="price-card-note">Sonnet 4.6, coding + long docs</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name" style="color:var(--gemini)">Google AI Pro</div>
+      <div class="price-card-price">$19.99 / month</div>
+      <div class="price-card-note">Best if you live in Google Workspace</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name" style="color:var(--perplexity)">Perplexity Pro</div>
+      <div class="price-card-price">$20 / month</div>
+      <div class="price-card-note">Best for real-time cited research</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name" style="color:var(--grok)">SuperGrok</div>
+      <div class="price-card-price">$30 / month</div>
+      <div class="price-card-note">Grok 4, DeepSearch, X intelligence</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">API cost at 1M tokens in/out</div>
+    <div class="price-card">
+      <div class="price-card-name">GPT-5.4</div>
+      <div class="price-card-price">$17.50 total</div>
+      <div class="price-card-note">$2.50 in + $15.00 out</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name">Claude Sonnet 4.6</div>
+      <div class="price-card-price">$18.00 total</div>
+      <div class="price-card-note">$3.00 in + $15.00 out</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name">Gemini 2.5 Pro</div>
+      <div class="price-card-price">$11.25 total</div>
+      <div class="price-card-note">$1.25 in + $10.00 out</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-name">Grok 4.1 Fast</div>
+      <div class="price-card-price">$0.70 total</div>
+      <div class="price-card-note">$0.20 in + $0.50 out</div>
+    </div>
+  </div>
+</aside>
+
+</div><!-- /content-wrap -->
+
+<footer>
+  <p>AI Strategy Series &nbsp;·&nbsp; March 2026 &nbsp;·&nbsp; All prices in USD &nbsp;·&nbsp; Verified at time of publication</p>
+</footer>
+
+<script>
+// Reading progress bar
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  progress.style.width = (scrolled / total * 100) + '%';
+}, { passive: true });
+
+// Scroll-triggered section animations
+const sections = document.querySelectorAll('.ai-section');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+sections.forEach(s => io.observe(s));
+
+// Funnel form handler
+function handleFunnelSubmit(e, source) {
+  e.preventDefault();
+
+  let email = '';
+  if (source === 'sidebar') {
+    email = document.getElementById('sidebar-email').value;
+  } else {
+    email = e.target.querySelector('input[type="email"]').value;
+  }
+
+  if (!email) return;
+
+  // Redirect to playbook page with email param
+  const url = `https://stackaible.github.io/AI-Playbook/?email=${encodeURIComponent(email)}&source=${source}`;
+  window.open(url, '_blank');
+
+  if (source === 'sidebar') {
+    document.getElementById('sidebar-funnel-form').style.display = 'none';
+    document.getElementById('sidebar-success').style.display = 'block';
+  } else {
+    const form = e.target;
+    const success = document.createElement('div');
+    success.innerHTML = '<p style="color:rgba(255,255,255,0.9);font-family:var(--serif);font-size:1.05rem;margin:0;">🎉 Opening your playbook now. Check your inbox too!</p>';
+    form.replaceWith(success);
+  }
+}
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>
